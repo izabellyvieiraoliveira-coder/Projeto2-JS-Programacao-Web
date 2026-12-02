@@ -1,0 +1,785 @@
+@font-face {
+  font-family: "Mona Sans";
+  src: url("https://cdn.jsdelivr.net/gh/github/mona-sans@4bc6ba8b354c36b4fb66d32cd67b4c1f2beb0a06/fonts/webfonts/variable/MonaSansVF%5Bopsz%2Cwght%5D.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 900; /* Define a faixa de peso da fonte variável */
+  font-display: swap;
+}
+.menu-mobile { /* Esconde a barra mobile por padrão, mantendo o menu original no computador */
+    display: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Rede de segurança: impede que qualquer elemento force a página a ficar mais larga que a tela */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body{
+    background: linear-gradient(180deg, #00072d, #27187e );
+    color: white;
+    min-height: 100vh;/* garante que o corpo ocupe pelo menos a altura da tela */
+    min-height: 100svh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    
+}
+
+nav ul {
+    list-style: none;      /* remove as bolinhas */
+    display: flex;         /* coloca os itens lado a lado */
+    align-items: center;   /* ALTERADO: alinha logo, links e botões na mesma linha vertical */
+    margin: 0;
+    padding: 8px;
+   
+}
+
+nav li {
+    margin: 0;
+    margin-right: 1px;  /* espaço entre os itens */
+}
+
+nav a {
+    display: block;
+    color: white;
+    text-decoration: none;  /* remove o sublinhado do link */
+    padding: 20px 8px;/* aumenta a área clicável do link */
+}
+
+nav a.link-menu {
+    display: flex; /* permite que o texto e a seta fiquem lado a lado */
+    align-items: center;
+    gap: 10px;/* espaço entre o texto e a seta */
+}
+
+.seta-menu {
+    width: 0;
+    height: 0;
+    transform: translateY(2px);/* ajusta a posição vertical da seta */
+    border-top: 6px solid white;
+    border-right: 5px solid transparent;
+    border-left: 5px solid transparent;
+}
+
+nav a,
+.acoes .botao {
+    font-size: 17px;
+    font-weight: 600;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+nav a:hover {
+    color: #a0a0a0; /* muda a cor quando passa o mouse */
+}
+
+#Logo {
+    width: 40px;
+    height: 40px;
+    margin-right: 13px; /* espaço entre o logo e o próximo item do menu */
+    margin-left: 17px; /* espaço entre a borda esquerda e o logo */
+    
+}
+
+#textoGrande {
+    font-size:clamp(40px, 7.5vw, 60px);
+    font-family: "Mona Sans", sans-serif;
+    padding: 40px 80px;
+    margin: 0;
+    text-align: center;
+    line-height: 1;/* reduz o espaçamento entre as linhas do título */
+}
+
+.conteudo-principal {
+    flex: 1;
+    display: flex;
+    flex-direction: column;/* organiza o conteúdo principal em coluna */
+    align-items: center;/* centraliza horizontalmente o conteúdo principal */
+    justify-content: center;/* centraliza verticalmente o conteúdo principal */
+    padding: 2rem 1rem;
+    transform: translateY(-2rem);/* ajusta a posição vertical do conteúdo principal */
+}
+
+.descricao-principal {
+    width: min(55%, 1000px);
+    margin: 0;
+    text-align: center;
+    font-family: "Mona Sans", sans-serif;
+    font-size: clamp(20px, 2vw, 22px);
+}
+
+/* ===== NOVO: botões de busca, Sign in e Sign up ===== */
+
+/* Empurra o item dos botões para a extremidade direita do menu */
+.nav-acoes {
+    margin-left: auto;
+}
+
+.acoes {
+    display: flex;  /* coloca os botões lado a lado */
+    align-items: center;
+    gap: 12px; /* espaço entre os botões */
+}
+
+.acoes .botao { /* estilo base para todos os botões */
+    box-sizing: border-box;
+    display: inline-flex; /* permite que o botão seja flexível e tenha conteúdo alinhado */
+    align-items: center;  /* alinha o conteúdo do botão verticalmente */
+    justify-content: center; /* alinha o conteúdo do botão horizontalmente */
+    height: 32px;
+    padding: 0 8px;
+    border: 1px solid #1b1b55;
+    border-radius: 8px;
+    background: #06063a;
+    color: #ffffff;
+    line-height: 1;/* garante que o texto fique centralizado verticalmente */
+    text-decoration: none;
+    cursor: pointer; /* muda o cursor para indicar que é clicável */
+    transition: background-color 0.15s ease, border-color 0.15s ease; /* adiciona uma transição suave para as mudanças de cor */
+}
+
+.acoes .botao:hover {
+    background: #0d0d4d;
+    border-color: #3a3a75;
+    color: #ffffff; /* impede que "nav a:hover" torne o texto cinza */
+}
+
+/* Botão quadrado apenas com o ícone de busca */
+.acoes .botao-busca { /* botão de busca */
+    width: 40px;
+    height: 34px;
+    padding: 0;
+}
+
+.acoes .botao-busca .icone-busca { /* ícone de busca dentro do botão */
+    width: 21px;
+    height: 21px;
+    display: block;
+}
+
+#campoEmail {
+    flex: 1;/* Permite que o campo de e-mail ocupe o espaço disponível */
+    min-width: 0;
+    height: 54px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #24292f;
+    font-size: clamp(14px, 2vw, 18px);
+}
+
+#campoEmail::placeholder {
+    color: #3f454d;
+    opacity: 1;
+}
+
+.grupoEmail { /* Agrupa o campo de e-mail e o botão de cadastro */
+    display: flex;
+    flex: 1 1 65%;
+    min-width: 0;
+    align-items: center;
+    box-sizing: border-box;
+    padding: 5px;
+    border-radius: 13px;
+    background-color: #f0f0f3;
+}
+
+#botaoCadastrar {/* Botão de cadastro */
+    min-height: 55px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 10px;
+    background-color: #088b2c;
+    color: white;
+    font-size: clamp(14px, 1.8vw, 18px);
+    font-weight: 700;
+    white-space: nowrap;
+    
+}
+
+#botaoBaixarGit {
+    flex: 1 1 35%;
+    min-height: 54px;
+    border: 1px solid #ffffff;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.04);
+    color: white;
+    font-size: clamp(14px, 1.8vw, 18px);
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+#campoDigitar{
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    width: min(60%, 900px);
+    margin-top: 30px;
+}
+
+/* ===== TRANSIÇÃO: o menu completo só cabe em telas com mais de 1000px =====
+   Largura natural do <ul> do menu desktop: aproximadamente 895px.
+   Abaixo de 1000px a barra mobile substitui o menu, evitando o transbordamento horizontal. */
+@media (max-width: 1000px) {
+
+    nav > ul {
+        display: none;
+    }
+
+    .menu-mobile {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        width: 100%;
+        min-height: 54px;
+        padding: 8px 14px;
+        background: #00072d;
+    }
+
+    .botao-menu-mobile {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 4px;
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        border: 0;
+        background: none;
+        cursor: pointer;
+    }
+
+    .botao-menu-mobile span {
+        display: block;
+        width: 18px;
+        height: 2px;
+        border-radius: 2px;
+        background: white;
+        transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    #LogoMobile {
+        display: block;
+        justify-self: center;
+        width: 28px;
+        height: 28px;
+        object-fit: contain;
+    }
+
+    .botao-mobile {
+        display: inline-flex;
+        justify-self: end;
+        align-items: center;
+        justify-content: center;
+        min-height: 32px;
+        padding: 0 9px;
+        border: 1px solid #1b1b55;
+        border-radius: 7px;
+        background: #06063a;
+        color: white;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+
+    .botao-mobile:hover {
+        color: white;
+    }
+
+    /* Com 60% da largura, o formulário em linha fica estreito demais entre 641px e 1000px
+       e o campo de e-mail colapsa. Nessa faixa ele passa a usar mais espaço. */
+    #campoDigitar {
+        width: min(90%, 860px);
+    }
+}
+
+/* ===== CONTEÚDO PRINCIPAL EM TELAS PEQUENAS (formulário em coluna) ===== */
+@media (max-width: 640px) {
+
+    #textoGrande {
+        transform: translateY(-20px);
+        padding: 10px;
+        line-height: 1;
+    }
+
+    .descricao-principal {
+        width: 100%;
+    }
+
+    #campoDigitar {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        height: auto;
+        gap: 12px;
+    }
+
+    .grupoEmail {
+        flex: 0 0 auto;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+    }
+
+    #campoEmail,
+    #botaoCadastrar {
+        width: 100%;
+        min-height: 48px;
+    }
+
+    #botaoCadastrar {
+        padding: 0 10px;
+        font-size: 15px;
+        white-space: normal;
+        line-height: 1.2;
+    }
+
+    #botaoBaixarGit {
+        flex: 0 0 auto;
+        width: 100%;
+        min-height: 60px;
+        white-space: normal;
+        line-height: 1.2;
+    }
+}
+
+
+/* ==========================================================================
+   NOVOS ESTILOS - PROJETO 2 (SPA, BUSCA NA API, CARTÕES E FAVORITOS)
+   ========================================================================== */
+
+.oculto {
+    display: none !important;
+}
+
+.link-logo-desktop {
+    padding: 0 !important;
+}
+
+nav a.rota-ativa,
+nav a:focus,
+nav a:active,
+nav a:visited {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: #a0a0a0;
+    text-decoration: none;
+}
+
+.blocoEmailValidacao {
+    flex: 1 1 65%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.blocoEmailValidacao .grupoEmail {
+    flex: none;
+    width: 100%;
+}
+
+/* Container das telas de Busca e Favoritos */
+.secao-spa {
+    flex: 1;
+    width: 100%;
+    padding: 2rem 1rem 4rem;
+}
+
+.containerSecao {
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+.tituloSecao {
+    font-family: "Mona Sans", sans-serif;
+    font-size: clamp(28px, 4vw, 42px);
+    margin: 0 0 8px;
+}
+
+.subtituloSecao {
+    font-family: "Mona Sans", sans-serif;
+    color: #c9d1d9;
+    font-size: 16px;
+    margin: 0 0 24px;
+}
+
+/* Painel de formulário de busca e filtros */
+.painelBusca {
+    background: rgba(6, 6, 58, 0.78);
+    border: 1px solid #3a3a75;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 24px;
+}
+
+.campoBuscaPrincipal {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.campoBuscaPrincipal label,
+.campoFiltro label {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #f0f6fc;
+}
+
+.painelBusca input[type="text"],
+.painelBusca select {
+    height: 44px;
+    padding: 0 12px;
+    border: 1px solid #3a3a75;
+    border-radius: 8px;
+    background: #00072d;
+    color: #ffffff;
+    font-size: 15px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+.painelBusca input[type="text"]:focus,
+.painelBusca select:focus {
+    outline: 2px solid #58a6ff;
+    border-color: transparent;
+}
+
+.campoInvalido {
+    border: 2px solid #ff7b72 !important;
+}
+
+.mensagemValidacao {
+    min-height: 20px;
+    margin: 4px 0 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #ff7b72;
+    text-align: left;
+}
+
+.mensagemSucesso {
+    color: #56d364;
+}
+
+.gradeFiltros {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.campoFiltro {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.barraBotoesBusca {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.botaoVerde {
+    min-height: 44px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 8px;
+    background-color: #088b2c;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.botaoVerde:hover {
+    background-color: #0ea337;
+}
+
+.botaoSecundario {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 16px;
+    border: 1px solid #3a3a75;
+    border-radius: 8px;
+    background: #06063a;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.botaoSecundario:hover:not(:disabled) {
+    background: #0d0d4d;
+    border-color: #58a6ff;
+}
+
+.botaoSecundario:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.botaoPerigo {
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1px solid #ff7b72;
+    border-radius: 8px;
+    background: rgba(255, 123, 114, 0.15);
+    color: #ff7b72;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.cabecalhoFavoritos {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.linhaFiltroFav {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.linhaFiltroFav input {
+    flex: 1;
+    min-width: 220px;
+}
+
+/* Grade e cartões de repositórios */
+.gradeCartoes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 18px;
+}
+
+.cartaoRepo {
+    background: rgba(6, 6, 58, 0.85);
+    border: 1px solid #3a3a75;
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+.cartaoRepo:hover {
+    border-color: #58a6ff;
+}
+
+.topoCartao {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatarDono {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid #3a3a75;
+    object-fit: cover;
+}
+
+.nomeRepo {
+    color: #79c0ff;
+    font-weight: 700;
+    font-size: 16px;
+    text-decoration: none;
+    word-break: break-word;
+}
+
+.nomeRepo:hover {
+    text-decoration: underline;
+}
+
+.descricaoRepo {
+    color: #d0d7de;
+    font-size: 14px;
+    line-height: 1.45;
+    margin: 10px 0 0;
+}
+
+.metadadosRepo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12px;
+}
+
+.tagInfo {
+    background: #00072d;
+    border: 1px solid #3a3a75;
+    border-radius: 999px;
+    padding: 4px 10px;
+    color: #e6edf3;
+}
+
+.acoesCartao {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 12px;
+    margin-top: 12px;
+    border-top: 1px solid #262666;
+}
+
+.linkExternoRepo {
+    color: #79c0ff;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.linkExternoRepo:hover {
+    text-decoration: underline;
+}
+
+.botaoFavoritar {
+    padding: 7px 12px;
+    border: 1px solid #3a3a75;
+    border-radius: 8px;
+    background: #00072d;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.botaoFavoritar.favoritado {
+    border-color: #e3b341;
+    color: #e3b341;
+    background: rgba(227, 179, 65, 0.14);
+}
+
+.estadoInterface {
+    text-align: center;
+    padding: 20px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    color: #e6edf3;
+}
+
+.infoResultados {
+    margin-bottom: 14px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    color: #c9d1d9;
+}
+
+.paginacao {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin-top: 26px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+/* Ajustes mobile para o menu gaveta e botões */
+.acoes-mobile-direita {
+    display: flex;
+    justify-self: end;
+    gap: 6px;
+}
+
+.menu-gaveta-mobile {
+    list-style: none;
+    margin: 0;
+    padding: 8px 16px 16px;
+    background: #00072d;
+    border-bottom: 1px solid #1b1b55;
+    display: flex;
+    flex-direction: column;
+}
+
+.menu-gaveta-mobile a {
+    padding: 10px 4px;
+    font-size: 15px;
+}
+
+@media (min-width: 1001px) {
+    .menu-gaveta-mobile {
+        display: none !important;
+    }
+}
+
+@media (max-width: 640px) {
+    .blocoEmailValidacao {
+        flex: 0 0 auto;
+        width: 100%;
+    }
+}
+
+/* ==========================================================================
+   AJUSTE DE ESTILO DOS LINKS (SEM AZUL PADRÃO E SEM SUBLINHADO)
+   ========================================================================== */
+a,
+a:link,
+a:visited,
+a:hover,
+a:active,
+a:focus {
+    text-decoration: none;
+}
+
+.nomeRepo,
+.nomeRepo:visited,
+.nomeRepo:active,
+.nomeRepo:focus,
+.linkExternoRepo,
+.linkExternoRepo:visited,
+.linkExternoRepo:active,
+.linkExternoRepo:focus {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.nomeRepo:hover,
+.linkExternoRepo:hover {
+    color: #d0d7de;
+    text-decoration: none;
+}
+
+.acoes .botao,
+.acoes .botao:visited,
+.acoes .botao:hover,
+.acoes .botao:active,
+.acoes .botao:focus,
+.botao-mobile,
+.botao-mobile:visited,
+.botao-mobile:hover,
+.botao-mobile:active,
+.botao-mobile:focus,
+.botaoSecundario,
+.botaoSecundario:visited,
+.botaoSecundario:hover,
+.botaoSecundario:active,
+.botaoSecundario:focus {
+    color: #ffffff;
+    text-decoration: none;
+}

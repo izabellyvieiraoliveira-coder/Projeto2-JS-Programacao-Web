@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+    <title>GitHub: o futuro do desenvolvimento acontece em conjunto</title>
+    <link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+    <nav>
+      <!-- Barra exclusiva para celular -->
+      <div class="menu-mobile">
+        <button id="botaoMenuMobile" class="botao-menu-mobile" type="button" aria-label="Abrir menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <a href="#/inicio" aria-label="Ir para o início">
+          <img
+            id="LogoMobile"
+            src="logoG.webp"
+            alt="Logo da empresa"
+          >
+        </a>
+
+        <div class="acoes-mobile-direita">
+          <button id="botaoBuscaMobile" class="botao-mobile" type="button" aria-label="Buscar">Buscar</button>
+          <a class="botao-mobile" href="#/favoritos">Fav (<span id="contadorFavoritosMobile">0</span>)</a>
+        </div>
+      </div>
+
+      <!-- Menu gaveta mobile -->
+      <ul id="menuGavetaMobile" class="menu-gaveta-mobile oculto">
+        <li><a class="link-menu" href="#/inicio" data-rota="inicio">Início</a></li>
+        <li><a class="link-menu" href="#/busca" data-rota="busca">Buscar Repositórios</a></li>
+        <li><a class="link-menu" href="#/favoritos" data-rota="favoritos">Favoritos (<span id="contadorFavoritosGaveta">0</span>)</a></li>
+        <li><a class="link-menu" href="#/inicio">Soluções</a></li>
+        <li><a class="link-menu" href="#/inicio">Recursos</a></li>
+        <li><a class="link-menu" href="#/inicio">Código aberto</a></li>
+        <li><a class="link-menu" href="#/inicio">Enterprise</a></li>
+        <li><a href="#/inicio">Preços</a></li>
+      </ul>
+
+      <!-- Menu original preservado -->
+      <ul id="menuPrincipal">
+        <li><a href="#/inicio" class="link-logo-desktop"><img id="Logo" src="logoG.webp" alt="Logo da empresa"></a></li>
+
+        <li><a class="link-menu" href="#/inicio" data-rota="inicio">Plataforma <span class="seta-menu" aria-hidden="true"></span></a></li>
+        <li><a class="link-menu" href="#/busca" data-rota="busca">Explorar API <span class="seta-menu" aria-hidden="true"></span></a></li>
+        <li><a class="link-menu" href="#/favoritos" data-rota="favoritos">Favoritos (<span id="contadorFavoritosMenu">0</span>)</a></li>
+        <li><a class="link-menu" href="#/inicio">Soluções <span class="seta-menu" aria-hidden="true"></span></a></li>
+        <li><a class="link-menu" href="#/inicio">Recursos <span class="seta-menu" aria-hidden="true"></span></a></li>
+        <li><a class="link-menu" href="#/inicio">Código aberto <span class="seta-menu" aria-hidden="true"></span></a></li>
+        <li><a href="#/inicio">Preços</a></li>
+
+        <!-- Botões originais -->
+        <li class="nav-acoes">
+          <div class="acoes">
+            <button id="botaoAbrirBusca" class="botao botao-busca" type="button" aria-label="Buscar repositórios" title="Buscar repositórios">
+              <img src="lupa.svg" alt="Buscar" class="icone-busca">
+            </button>
+
+            <a class="botao" href="#/inicio">Sign in</a>
+            <a class="botao botao-destaque" href="#/busca">Sign up</a>
+          </div>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- =====================================================================
+         TELA 1: INÍCIO (Conteúdo original do Projeto 1 preservado)
+         ===================================================================== -->
+    <main id="telaInicio" class="conteudo-principal tela-spa">
+      <p id="textoGrande">O futuro do desenvolvimento de software acontece em conjunto</p>
+
+      <p class="descricao-principal">As ferramentas e as tendências evoluem, mas a colaboração permanece. Com o GitHub, desenvolvedores, agentes e código se unem em uma única plataforma.</p>
+
+      <form id="campoDigitar" novalidate>
+        <div class="blocoEmailValidacao">
+          <div class="grupoEmail">
+            <input id="campoEmail" type="email" placeholder="Digite seu e-mail" aria-describedby="mensagemErroEmail">
+            <button id="botaoCadastrar" type="submit">Cadastrar-se no GitHub</button>
+          </div>
+          <p id="mensagemErroEmail" class="mensagemValidacao" role="alert" aria-live="polite"></p>
+        </div>
+
+        <button id="botaoBaixarGit" type="button">Explorar repositórios agora</button>
+      </form>
+    </main>
+
+    <!-- =====================================================================
+         TELA 2: BUSCA DE REPOSITÓRIOS (Consumo da GitHub REST API)
+         ===================================================================== -->
+    <section id="telaBusca" class="secao-spa tela-spa oculto" aria-labelledby="tituloBusca">
+      <div class="containerSecao">
+        <h1 id="tituloBusca" class="tituloSecao">Buscar Repositórios no GitHub</h1>
+        <p class="subtituloSecao">Pesquise repositórios públicos usando a API REST do GitHub e salve seus favoritos.</p>
+
+        <form id="formBusca" class="painelBusca" novalidate>
+          <div class="campoBuscaPrincipal">
+            <label for="campoTermoBusca">Termo de busca *</label>
+            <input
+              id="campoTermoBusca"
+              type="text"
+              placeholder="Ex.: react, python, algoritmo genetico, portfolio..."
+              aria-describedby="mensagemErroBusca"
+              autocomplete="off"
+            >
+            <span id="mensagemErroBusca" class="mensagemValidacao" role="alert" aria-live="polite"></span>
+          </div>
+
+          <div class="gradeFiltros">
+            <div class="campoFiltro">
+              <label for="selectLinguagem">Linguagem</label>
+              <select id="selectLinguagem">
+                <option value="">Todas as linguagens</option>
+                <option value="JavaScript">JavaScript</option>
+                <option value="Python">Python</option>
+                <option value="Java">Java</option>
+                <option value="TypeScript">TypeScript</option>
+                <option value="C++">C++</option>
+                <option value="HTML">HTML</option>
+              </select>
+            </div>
+
+            <div class="campoFiltro">
+              <label for="selectOrdenar">Ordenar por</label>
+              <select id="selectOrdenar">
+                <option value="stars">Estrelas (Stars)</option>
+                <option value="forks">Forks</option>
+                <option value="updated">Atualização recente</option>
+              </select>
+            </div>
+
+            <div class="campoFiltro">
+              <label for="selectOrdem">Ordem</label>
+              <select id="selectOrdem">
+                <option value="desc">Decrescente</option>
+                <option value="asc">Crescente</option>
+              </select>
+            </div>
+
+            <div class="campoFiltro">
+              <label for="selectPorPagina">Por página</label>
+              <select id="selectPorPagina">
+                <option value="6">6 resultados</option>
+                <option value="12" selected>12 resultados</option>
+                <option value="24">24 resultados</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="barraBotoesBusca">
+            <button id="botaoPesquisar" type="submit" class="botaoVerde">Buscar na API</button>
+          </div>
+        </form>
+
+        <!-- Estados da interface: carregando, erro, vazio e resultados -->
+        <div id="statusBusca" class="estadoInterface" aria-live="polite"></div>
+        <div id="infoResultados" class="infoResultados"></div>
+        <div id="listaResultados" class="gradeCartoes"></div>
+
+        <!-- Paginação -->
+        <div id="controlesPaginacao" class="paginacao oculto">
+          <button id="botaoPaginaAnterior" type="button" class="botaoSecundario">← Anterior</button>
+          <span id="textoPaginaAtual">Página 1</span>
+          <button id="botaoProximaPagina" type="button" class="botaoSecundario">Próxima →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TELA 3: LISTA DE FAVORITOS (Persistência em localStorage)
+         ===================================================================== -->
+    <section id="telaFavoritos" class="secao-spa tela-spa oculto" aria-labelledby="tituloFavoritos">
+      <div class="containerSecao">
+        <div class="cabecalhoFavoritos">
+          <div>
+            <h1 id="tituloFavoritos" class="tituloSecao">Repositórios Favoritos</h1>
+            <p class="subtituloSecao">Salvos localmente no seu navegador via <code>localStorage</code>.</p>
+          </div>
+          <button id="botaoLimparFavoritos" type="button" class="botaoPerigo oculto">Limpar todos</button>
+        </div>
+
+        <form id="formFiltroFavoritos" class="painelBusca" novalidate>
+          <div class="campoBuscaPrincipal">
+            <label for="campoFiltroFavoritos">Filtrar favoritos salvos</label>
+            <div class="linhaFiltroFav">
+              <input
+                id="campoFiltroFavoritos"
+                type="text"
+                placeholder="Digite pelo menos 3 caracteres para filtrar..."
+                aria-describedby="mensagemErroFiltroFav"
+              >
+              <button type="submit" class="botaoVerde">Filtrar</button>
+              <button id="botaoResetarFiltroFav" type="button" class="botaoSecundario">Mostrar todos</button>
+            </div>
+            <span id="mensagemErroFiltroFav" class="mensagemValidacao" role="alert" aria-live="polite"></span>
+          </div>
+        </form>
+
+        <div id="statusFavoritos" class="estadoInterface"></div>
+        <div id="listaFavoritos" class="gradeCartoes"></div>
+      </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
